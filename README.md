@@ -31,6 +31,47 @@ A single-board **RF + Analog Mixed-Signal + Embedded 4-Layer PCB** combining an 
 
 ## Verification Visuals
 
+### Cadence AWR 22.1 — RF Front-End Simulation Results
+
+| 88–108 MHz 5th-Order BPF (`Ideal` vs. `Real Q=70` E12) | Full Cascaded RF Chain (`S21`, `S11`, `S22`, `S12`) |
+|---|---|
+| ![BPF S11/S21](docs/awr_graphs/G1_BPF_Ideal_vs_RealQ.png) | ![Full RF Chain](docs/awr_graphs/G6_Full_RF_FrontEnd_Chain.png) |
+
+| `MAR-6+` MMIC LNA + 6 dB Pi-Pad S-Parameters | Broadband Stability (`K > 2.79`, `μ1 > 5.12`, 10 MHz–3 GHz) |
+|---|---|
+| ![LNA S-Params](docs/awr_graphs/G2_LNA_MAR6_SParams.png) | ![LNA Stability](docs/awr_graphs/G3_LNA_Stability_3GHz.png) |
+
+---
+
+### KiCad 9 Hierarchical Schematics (5 Sub-Sheets)
+
+Full printable vector schematic set: **[`Proje1B_Schematics.pdf`](kicad/fab_jlcpcb/Proje1B_Schematics.pdf)**
+
+#### Sheet 1 — RF Front-End (88–108 MHz BPF, `MAR-6+` LNA, 50 Ω → 1.5 kΩ Match & VNA Tap)
+![Sheet 1 RF Front-End](kicad/fab_jlcpcb/sch_svg/Proje1B_FM_Receiver_ADC-01_RF_FrontEnd.svg)
+
+<details>
+<summary><strong>Expand Remaining Schematic Sheets (Root Hierarchy + Sheets 2–5)</strong></summary>
+
+#### Root — System Block Hierarchy
+![Root Sheet](kicad/fab_jlcpcb/sch_svg/Proje1B_FM_Receiver_ADC.svg)
+
+#### Sheet 2 — `Si5351A` Local Oscillator, `SA605D` Mixer & 10.7 MHz IF Demodulator
+![Sheet 2 LO Mixer IF](kicad/fab_jlcpcb/sch_svg/Proje1B_FM_Receiver_ADC-02_LO_Mixer_IF.svg)
+
+#### Sheet 3 — `OPA1656` 22 kHz Butterworth AAF, `PCM1808` 24-Bit I2S ADC & Audio Out
+![Sheet 3 Analog ADC Audio](kicad/fab_jlcpcb/sch_svg/Proje1B_FM_Receiver_ADC-03_Analog_ADC_Audio.svg)
+
+#### Sheet 4 — `ESP32-S3-WROOM-1`, USB-C, OLED & Rotary Encoder UI
+![Sheet 4 MCU UI USB](kicad/fab_jlcpcb/sch_svg/Proje1B_FM_Receiver_ADC-04_MCU_UI_USB.svg)
+
+#### Sheet 5 — 4-Rail Linear PDN (`+5V_RF`, `+5V_ANA`, `+3V3_LO`, `+3V3_DIG`) & Input Protection
+![Sheet 5 Power PDN](kicad/fab_jlcpcb/sch_svg/Proje1B_FM_Receiver_ADC-05_Power_PDN.svg)
+
+</details>
+
+---
+
 ### 24-Bit I2S FFT / SNR / THD / SFDR Verification
 ![FFT Verification](docs/phase4_fft_demo_verification.png)
 
