@@ -2,7 +2,7 @@
 * Op-Amp: OPA1656 (modeled with UniversalOpAmp2 level2 using TI datasheet specs)
 * Supply: Single +5V_ANA, VREF = 2.5V mid-rail for PCM1808 (3.0 Vpp FS)
 
-.include "C:\Users\Burak\AppData\Local\LTspice\lib\sub\UniversalOpAmp2.lib"
+.lib UniversalOpAmp2.lib
 
 * Power & Mid-Rail Reference
 Vdd vdd 0 5.0

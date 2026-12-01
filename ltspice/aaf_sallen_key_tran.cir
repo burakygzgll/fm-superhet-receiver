@@ -1,7 +1,7 @@
 * Proje 1B - 22 kHz 2nd-Order Butterworth Sallen-Key Anti-Aliasing Filter (Transient & Linearity)
 * 1 kHz, 2.8 Vpp (1.4 V peak, ~0.99 Vrms) sine into PCM1808 (3.0 Vpp FS, VREF=2.5V)
 
-.include "C:\Users\Burak\AppData\Local\LTspice\lib\sub\UniversalOpAmp2.lib"
+.lib UniversalOpAmp2.lib
 
 Vdd vdd 0 5.0
 Vref vref 0 2.5

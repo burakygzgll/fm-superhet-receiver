@@ -6,16 +6,29 @@ fp-info-cache
 *.bak
 *.log
 
+# LTspice & AWR simulation caches/outputs
+*.raw
+*.op.raw
+*.fft
+*.emp.bak
+awr/DATA_SETS/
+
 # Python & PlatformIO
 __pycache__/
 *.pyc
 .venv/
 .pio/
-.vscode/
 
-# OS & temporary
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# OS & Editor
 .DS_Store
 Thumbs.db
+.vscode/
+.idea/
 
 # Local KiCad automation helpers (kept local only)
 scripts/generate_kicad_*.py
