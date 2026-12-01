@@ -1,0 +1,21 @@
+# KiCad temporary & backup files
+*-backups/
+~*.lck
+*.kicad_prl
+fp-info-cache
+*.bak
+*.log
+
+# Python & PlatformIO
+__pycache__/
+*.pyc
+.venv/
+.pio/
+.vscode/
+
+# OS & temporary
+.DS_Store
+Thumbs.db
+
+# Local KiCad automation helpers (kept local only)
+scripts/generate_kicad_*.py

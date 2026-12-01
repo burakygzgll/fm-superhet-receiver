@@ -1,0 +1,40 @@
+* Proje 1B - 22 kHz 2nd-Order Butterworth Sallen-Key Anti-Aliasing Filter (AC Sweep)
+* Op-Amp: OPA1656 (modeled with UniversalOpAmp2 level2 using TI datasheet specs)
+* Supply: Single +5V_ANA, VREF = 2.5V mid-rail for PCM1808 (3.0 Vpp FS)
+
+.include "C:\Users\Burak\AppData\Local\LTspice\lib\sub\UniversalOpAmp2.lib"
+
+* Power & Mid-Rail Reference
+Vdd vdd 0 5.0
+Vref vref 0 2.5
+
+* Input Signal (AC=1V centered on 0V, AC-coupled into VREF bias)
+Vin in_raw 0 DC 0 AC 1
+Cac in_raw in_bias 10u
+Rbias in_bias vref 100k
+
+* 2nd-Order Butterworth Sallen-Key LPF (fc = 21.75 kHz, Q = 0.7071)
+R1 in_bias n1 4.7k
+R2 n1 inp 4.7k
+C1 n1 op_out 2.2n
+C2 inp vref 1.1n
+
+* OPA1656 Unity-Gain Buffer (IN+ IN- V+ V- OUT)
+XU1 inp op_out vdd 0 op_out level2 Avol=1Meg GBW=53Meg Slew=24Meg ilimit=100m rail=0.05 en=2.9n enk=10 in=6f ink=10 Rin=1T
+
+* PCM1808 Charge-Bucket RC & Input Impedance (60 kOhm to VREF)
+Radc op_out out 100
+Cadc out vref 1n
+Rload out vref 60k
+
+.ac dec 200 1 1Meg
+
+.meas AC gain_1k FIND mag(V(out)) AT 1k
+.meas AC gain_20Hz FIND mag(V(out)) AT 20
+.meas AC gain_20k FIND mag(V(out)) AT 20k
+.meas AC fc_3db WHEN mag(V(out))=gain_1k/sqrt(2) FALL=1
+.meas AC atten_48k FIND mag(V(out)) AT 48k
+.meas AC atten_96k FIND mag(V(out)) AT 96k
+.meas AC atten_200k FIND mag(V(out)) AT 200k
+
+.end

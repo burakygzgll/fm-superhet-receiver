@@ -1,0 +1,30 @@
+* Proje 1B - 22 kHz 2nd-Order Butterworth Sallen-Key Anti-Aliasing Filter (Noise Analysis)
+* Evaluates integrated output RMS noise across 20 Hz - 20 kHz audio band
+
+.include "C:\Users\Burak\AppData\Local\LTspice\lib\sub\UniversalOpAmp2.lib"
+
+Vdd vdd 0 5.0
+Vref vref 0 2.5
+
+Vin in_raw 0 DC 0 AC 1
+Cac in_raw in_bias 10u
+Rbias in_bias vref 100k
+
+R1 in_bias n1 4.7k
+R2 n1 inp 4.7k
+C1 n1 op_out 2.2n
+C2 inp vref 1.1n
+
+XU1 inp op_out vdd 0 op_out level2 Avol=1Meg GBW=53Meg Slew=24Meg ilimit=100m rail=0.05 en=2.9n enk=10 in=6f ink=10 Rin=1T
+
+Radc op_out out 100
+Cadc out vref 1n
+Rload out vref 60k
+
+.noise V(out) Vin dec 200 20 20k
+
+.meas NOISE vnoise_rms_20_20k INTEG V(onoise)
+.meas NOISE spot_1k FIND V(onoise) AT 1k
+.meas NOISE spot_10k FIND V(onoise) AT 10k
+
+.end

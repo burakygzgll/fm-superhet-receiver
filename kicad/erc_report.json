@@ -1,0 +1,39 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-01T22:30:58+0300",
+    "kicad_version": "9.0.6",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/d2404ee4-834f-434d-b249-b7a8c449009f",
+            "violations": []
+        },
+        {
+            "path": "/01_RF_FrontEnd/",
+            "uuid_path": "/d2404ee4-834f-434d-b249-b7a8c449009f/65595913-e098-448c-b894-50fcf3429f49",
+            "violations": []
+        },
+        {
+            "path": "/05_Power_PDN/",
+            "uuid_path": "/d2404ee4-834f-434d-b249-b7a8c449009f/71f5ed2e-e068-408c-8a8a-48fe6b780cf6",
+            "violations": []
+        },
+        {
+            "path": "/02_LO_Mixer_IF/",
+            "uuid_path": "/d2404ee4-834f-434d-b249-b7a8c449009f/9a56f8f5-ef53-466e-a400-40eda927a722",
+            "violations": []
+        },
+        {
+            "path": "/03_Analog_ADC_Audio/",
+            "uuid_path": "/d2404ee4-834f-434d-b249-b7a8c449009f/c75b912d-5e99-4879-891f-640734e66478",
+            "violations": []
+        },
+        {
+            "path": "/04_MCU_UI_USB/",
+            "uuid_path": "/d2404ee4-834f-434d-b249-b7a8c449009f/0243305f-49fa-4749-b928-8c9d3ef0f99b",
+            "violations": []
+        }
+    ],
+    "source": "Proje1B_FM_Receiver_ADC.kicad_sch"
+}
